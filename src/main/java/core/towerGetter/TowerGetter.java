@@ -1,5 +1,6 @@
 package core.towerGetter;
 
+import core.towers.Crusher;
 import core.towers.Gauss;
 import core.towers.Tesla;
 import mindustry.gen.Player;
@@ -13,6 +14,7 @@ public class TowerGetter {
     public TowerGetter() {
         towers.add(new Gauss());
         towers.add(new Tesla());
+        towers.add(new Crusher());
     }
 
     public void onWorldLoad() {

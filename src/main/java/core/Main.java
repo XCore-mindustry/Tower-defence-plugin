@@ -21,6 +21,7 @@ import static core.DpContent.load;
 public class Main extends Plugin {
     public final TowerGetter towerGetter = new TowerGetter();
     public final WaveSpawner waveSpawner = new WaveSpawner(towerGetter);
+    public RoadPathfinder roadPathfinder;
     public final TowerFreeze towerFreeze = new TowerFreeze();
     public final Base base = new Base();
     public final PlayerUI ui = new PlayerUI();
@@ -30,6 +31,7 @@ public class Main extends Plugin {
 
     public void init() {
         Log.info("tower-defence-plugin loaded.");
+        roadPathfinder = RoadPathfinder.install();
 
         Timer.schedule(ui::update, 0f, 1f);
         Timer.schedule(base::update, 0f, 0.5f);
