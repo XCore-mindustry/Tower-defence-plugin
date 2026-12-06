@@ -5,14 +5,12 @@ import arc.Events;
 import core.towerGetter.TowerGetter;
 import mindustry.Vars;
 import mindustry.ai.types.BuilderAI;
-import mindustry.content.Blocks;
 import mindustry.ctype.ContentType;
 import mindustry.game.EventType;
 import mindustry.gen.Groups;
 import mindustry.gen.Player;
 import mindustry.gen.Unit;
 import mindustry.world.Block;
-import mindustry.world.Tile;
 import mindustry.world.blocks.ConstructBlock;
 
 import java.util.Collections;
@@ -22,14 +20,15 @@ import java.util.Set;
 
 public class DpContent {
 
-    public static Block dpRoadWall, dpGauss;
+    public static Block dpGauss, dpTesla, dpCrusher, dpFreeze;
 
     private static final Set<String> notifiedAttempts = new HashSet<>();
 
     public static void load() {
-        dpRoadWall = Vars.content.getByName(ContentType.block, "dp-road-wall");
         dpGauss = Vars.content.getByName(ContentType.block, "dp-tower-gauss");
-
+        dpTesla = Vars.content.getByName(ContentType.block, "dp-tower-tesla");
+        dpCrusher = Vars.content.getByName(ContentType.block, "dp-tower-crusher");
+        dpFreeze = Vars.content.getByName(ContentType.block, "dp-tower-freeze");
         Events.on(EventType.WorldLoadEvent.class, event -> notifiedAttempts.clear());
     }
 
@@ -87,19 +86,5 @@ public class DpContent {
         }
 
         return null;
-    }
-
-    public static void onPickupEvent(EventType.PickupEvent event) {
-        if (event.build == null) return;
-
-        if (event.build.block == dpRoadWall) {
-            Tile tile = event.build.tile;
-
-            tile.setNet(
-                    Blocks.copperWall,
-                    event.build.team,
-                    event.build.rotation
-            );
-        }
     }
 }

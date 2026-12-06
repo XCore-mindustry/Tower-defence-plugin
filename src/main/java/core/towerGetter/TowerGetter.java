@@ -1,6 +1,7 @@
 package core.towerGetter;
 
 import core.towers.Gauss;
+import core.towers.Tesla;
 import mindustry.gen.Player;
 
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ public class TowerGetter {
 
     public TowerGetter() {
         towers.add(new Gauss());
+        towers.add(new Tesla());
     }
 
     public void onWorldLoad() {
