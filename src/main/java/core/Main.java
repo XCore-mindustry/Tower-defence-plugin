@@ -28,11 +28,8 @@ public class Main extends Plugin {
     public final Turrets turrets = new Turrets();
     public final Bonus bonus = new Bonus();
 
-    private RoadPathfinder roadPathfinder;
-
     public void init() {
         Log.info("tower-defence-plugin loaded.");
-        roadPathfinder = RoadPathfinder.install();
 
         Timer.schedule(ui::update, 0f, 1f);
         Timer.schedule(base::update, 0f, 0.5f);
@@ -68,7 +65,6 @@ public class Main extends Plugin {
             towerFreeze.onWorldLoadEvent();
             turrets.onWorldLoadEvent();
             waveSpawner.findSpawnPoints();
-            roadBorders();
             waveSpawner.cleanupProc();
 
             Groups.unit.each(u -> {
@@ -107,19 +103,4 @@ public class Main extends Plugin {
         bonus.update();
     }
 
-    public void roadBorders() {
-        if (roadPathfinder != null && roadPathfinder.hasRoadFloors()) return;
-
-        Block target = Vars.content.getByName(ContentType.block, "metal-wall-2");
-        if (target == null) return;
-
-        for (Tile tile : Vars.world.tiles) {
-            if (tile == null) continue;
-
-            if (tile.block() == target) {
-                tile.setFloor(Blocks.empty.asFloor());
-                tile.setBlock(DpContent.dpRoadWall, WaveSpawner.activeTeam);
-            }
-        }
     }
-}
