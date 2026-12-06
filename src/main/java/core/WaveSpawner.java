@@ -48,6 +48,7 @@ public class WaveSpawner {
         return Groups.unit.count(u -> u.isValid() && !u.dead() && u.team != activeTeam);
     }
 
+
     public void spawnWave() {
         if (spawnPoints.isEmpty()) return;
 
@@ -60,51 +61,75 @@ public class WaveSpawner {
 
         healthMultiplier = 0.25f * Mathf.pow(1.04f, currentWave);
 
-        int unitCount = Mathf.random(5 + currentWave / 2, 10 + currentWave / 2);
+        int waveNumber = currentWave + 1;
+        boolean bossWave = waveNumber % 20 == 0;
 
-        if (unitCount > 75) unitCount = Mathf.random(75, 100);
+        if (bossWave) {
+            int tier = Math.min(waveNumber / 20, 5);
+            UnitType type = getUnit(tier);
 
-        int[] tiers = generateTiers(unitCount, currentWave);
+            if (type == null) return;
 
-        Seq<Integer> availableTiers = new Seq<>();
+            Vec2 point = spawnPoints.random();
 
-        for (int tier : tiers) {
-            if (!availableTiers.contains(tier)) {
-                availableTiers.add(tier);
+            float x = point.x + Mathf.range(12f);
+            float y = point.y + Mathf.range(12f);
+
+            Unit unit = type.create(Team.crux);
+            unit.set(x, y);
+            unit.elevation = 0f;
+            unit.health = unit.maxHealth * healthMultiplier * 1.5f;
+            unit.controller(new TdAI());
+            unit.apply(StatusEffects.boss, Float.MAX_VALUE);
+            unit.apply(StatusEffects.shielded, Float.MAX_VALUE);
+            unit.add();
+        } else {
+            int unitCount = Mathf.random(5 + currentWave / 2, 10 + currentWave / 2);
+
+            if (unitCount > 75) unitCount = Mathf.random(75, 100);
+
+            int[] tiers = generateTiers(unitCount, currentWave);
+
+            Seq<Integer> availableTiers = new Seq<>();
+
+            for (int tier : tiers) {
+                if (!availableTiers.contains(tier)) {
+                    availableTiers.add(tier);
+                }
             }
-        }
 
-        if (availableTiers.isEmpty()) return;
+            if (availableTiers.isEmpty()) return;
 
-        availableTiers.shuffle();
+            availableTiers.shuffle();
 
-        int typeCount = Mathf.random(1, Math.min(3, availableTiers.size));
+            int typeCount = Mathf.random(1, Math.min(3, availableTiers.size));
 
-        Seq<UnitType> waveUnits = new Seq<>();
+            Seq<UnitType> waveUnits = new Seq<>();
 
-        for (int i = 0; i < typeCount; i++) {
-            UnitType type = getUnit(availableTiers.get(i));
+            for (int i = 0; i < typeCount; i++) {
+                UnitType type = getUnit(availableTiers.get(i));
 
-            if (type != null && !waveUnits.contains(type, true)) {
-                waveUnits.add(type);
+                if (type != null && !waveUnits.contains(type, true)) {
+                    waveUnits.add(type);
+                }
             }
-        }
 
-        if (waveUnits.isEmpty()) return;
+            if (waveUnits.isEmpty()) return;
 
-        for (Vec2 point : spawnPoints) {
-            for (int i = 0; i < unitCount; i++) {
-                UnitType type = waveUnits.random();
+            for (Vec2 point : spawnPoints) {
+                for (int i = 0; i < unitCount; i++) {
+                    UnitType type = waveUnits.random();
 
-                float x = point.x + Mathf.range(12f);
-                float y = point.y + Mathf.range(12f);
+                    float x = point.x + Mathf.range(12f);
+                    float y = point.y + Mathf.range(12f);
 
-                Unit unit = type.create(Team.crux);
-                unit.set(x, y);
-                unit.elevation = 0f;
-                unit.health = unit.maxHealth * healthMultiplier;
-                unit.controller(new TdAI());
-                unit.add();
+                    Unit unit = type.create(Team.crux);
+                    unit.set(x, y);
+                    unit.elevation = 0f;
+                    unit.health = unit.maxHealth * healthMultiplier;
+                    unit.controller(new TdAI());
+                    unit.add();
+                }
             }
         }
 

@@ -4,6 +4,6 @@ import core.towerGetter.TowerUnlock;
 
 public class Tesla extends TowerUnlock {
     public Tesla() {
-        super("dp-tower-tesla", "Tesla", "X.X - Tesla", 40, "Tesla.properties");
+        super("dp-tower-tesla", "Tesla", "4.6 - Tesla", 40, "Tesla.properties");
     }
 }
