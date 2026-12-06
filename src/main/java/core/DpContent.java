@@ -28,7 +28,7 @@ public class DpContent {
 
     public static void load() {
         dpRoadWall = Vars.content.getByName(ContentType.block, "dp-road-wall");
-        dpGauss = Vars.content.getByName(ContentType.block, "dp-thower-gauss");
+        dpGauss = Vars.content.getByName(ContentType.block, "dp-tower-gauss");
 
         Events.on(EventType.WorldLoadEvent.class, event -> notifiedAttempts.clear());
     }
