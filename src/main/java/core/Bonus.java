@@ -50,7 +50,6 @@ public class Bonus {
             timer = minInterval + random.nextFloat() * (maxInterval - minInterval);
         }
 
-        // Periodically prune dead units to prevent memory leak
         markedUnits.keys().toSeq().each(u -> {
             if (u == null || !u.isValid() || u.dead()) {
                 markedUnits.remove(u);
@@ -121,14 +120,6 @@ public class Bonus {
             if (unit.team != Team.crux) return;
             unit.apply(effect1, 5 * 60);
             unit.apply(effect2, 10 * 60);
-        });
-    }
-
-    public void applyEffect(StatusEffect effect, boolean isPositive) {
-        Groups.unit.each(unit -> {
-            if (!unit.isValid() || unit.dead()) return;
-            if (!isPositive || unit.team != WaveSpawner.activeTeam) return;
-            unit.apply(effect, 60 * 60);
         });
     }
 
