@@ -152,6 +152,10 @@ public class WaveSpawner {
 
         Seq<ItemStack> loot = new Seq<>(getLootForEnemy(currentWave));
 
+        if (event.unit.hasEffect(StatusEffects.boss)) {
+            loot.each(stack -> stack.amount *= 5);
+        }
+
         if (Team.sharded.core() != null) {
             for (ItemStack s : loot) {
                 Team.sharded.core().items.add(s.item, s.amount);
