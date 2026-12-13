@@ -146,6 +146,6 @@ public abstract class TowerUnlock {
     }
 
     public String getRequirementMessage() {
-        return "[scarlet]Map " + mapName + " is not completed. Complete " + mapName + "(wave: " + targetWave +") map to unlock " + displayName + ".";
+        return "[scarlet]Complete " + mapName + "(wave: " + targetWave +") to unlock " + displayName + ".";
     }
 }
